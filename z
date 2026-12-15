@@ -1,0 +1,122 @@
+Q1. What is operator overloading?
+ans) operator overloading is a feature in cpp . we can add two object directly in same user defined data type 
+
+Q2. Explain the four pillars of OOP.
+ans) e-a-i-p
+1. Encapsulation
+2. Abstraction
+3. Inheritance
+4. Polymorphism
+
+Encapsulation : it means we restrict the direct access of particular class to modied for data protection 
+abstration : Abstraction means showing only essential details to the user while hiding unnecessary implementation details
+inheritance : it means one class used another class properties directly 
+
+polymorphism : Polymorphism is a feature of C++ that allows the same function or interface to behave differently in different situations.
+example : 
+class Calculator {
+public:
+    int add(int a, int b) {
+        return a + b;
+    }
+
+    int add(int a, int b, int c) {
+        return a + b + c;
+    }
+};
+
+Q3. What are the types of overloading?
+ans) 
+Overloading means using the same function name or operator for different purposes by changing the parameters or operands.
+In C++, there are two common types:
+1. Function overloading: Same function name but different parameters.
+2. Operator overloading: Giving existing operators special meanings for user-defined objects.
+
+Q4. Explain the concepts of Object-Oriented Programming?
+ans) OOP is a programming approach that uses classes and objects. It ensures that code is reusable, secure, and well-organized.
+
+Q5) What are the types of polymorphism?
+ans) there are two type of polymorphism 
+1) compile time polymorphism : the compile decide which function is call during the compilation 
+It is achieved through - Function Overloading - Operator Overloading
+
+2) run time polymorphism : The function to execute is decided at runtime.
+It is achieved through: - Function Overriding  - Virtual Functions
+- Function Overriding: When a child class provides its own implementation of a function already defined in the parent class.
+example :- 
+#include<iostream>
+using namespace std;
+
+class Vehicle {
+public:
+    void start() {
+        cout << "Vehicle starts";
+    }
+};
+
+class Bike : public Vehicle {
+public:
+    void start() {
+        cout << "Bike starts";
+    }
+};
+
+int main() {
+    Bike b;
+    b.start();
+}
+
+output : Bike starts
+
+- Virtual Function: A function declared with the virtual keyword in the parent class to achieve runtime polymorphism
+
+
+Q6) Which operators cannot be overloaded in C++? 
+ans) Operators like scope resolution (::), member access (.), pointer-to-member (.*), ternary (?:), and sizeof cannot be overloaded in C++.
+
+Q7) What is garbage collection?
+ans) Garbage collection is the process of automatically identifying and freeing unused memory. C++ does not provide a built-in automatic garbage collector; memory is generally managed manually or using smart pointers
+
+Q8)What are the various types of inheritance?
+ans) The various types of inheritance include:
+
+Single inheritance
+Multiple inheritances
+Multi-level inheritance
+Hierarchical inheritance
+Hybrid inheritance
+
+Q9) What is an abstract class?
+ans) An abstract class is a class that contains at least one pure virtual function. We cannot create an object of an abstract class.
+
+Q10) What is an exception?
+ans) An exception is an unexpected error or problem that occurs while a program is running and interrupts its normal execution.
+In C++, exceptions are handled using three keywords:
+1. try: Contains code that might cause an exception.
+2. throw: Used to generate an exception.
+3. catch: Handles the exception.
+
+Q11). What is a constructor?
+ans) constructor is function that automatically called when we declared to object 
+
+Q12) what is destructor ?
+ans) A destructor is a special member function of a class that is automatically called when an object is destroyed.
+
+Q13) what is diamond problem ?
+ans) The Diamond Problem is an ambiguity that occurs in multiple inheritance when a class inherits from two classes that share the same base class.
+class A {
+public:
+    int x = 10;
+};
+
+class B : public A {};
+
+class C : public A {};
+
+class D : public B, public C {};
+
+int main(){
+    D obj;
+
+    cout << obj.x; // Error: ambiguous
+}
